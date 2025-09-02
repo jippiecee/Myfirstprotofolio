@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="asseets/css/style.css">
-    </head>
+</head>
 <body>
     <nav>
         <div class="nav-container">
@@ -252,67 +252,133 @@
         <img src="https://i.postimg.cc/sgfXrwsn/maxresdefault.webp" alt="Karya 3" class="slider-img">
       </div>
         </section>
+
+      <footer class="footer">
+        <a href="#home" class="back-to-top">
+            <i class="fas fa-arrow-up"></i>
+        </a>
+        
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">Hanif Ibrahim</div>
+                <p class="footer-tagline">Web Developer & Content Creator passionate about building engaging digital experiences.</p>
+                
+                <div class="footer-newsletter">
+                    <input type="email" class="newsletter-input" placeholder="Your email address">
+                    <button class="newsletter-btn">Subscribe</button>
+                </div>
+            </div>
+            
+            <div class="footer-links-column">
+                <h3 class="footer-heading">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#about"><i class="fas fa-chevron-right"></i> About</a></li>
+                    <li><a href="#skills"><i class="fas fa-chevron-right"></i> Skills</a></li>
+                    <li><a href="#project"><i class="fas fa-chevron-right"></i> Projects</a></li>
+                    <li><a href="#certificate"><i class="fas fa-chevron-right"></i> Certificates</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact-column">
+                <h3 class="footer-heading">Contact Info</h3>
+                <ul class="footer-contact">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span class="contact-text">Bekasi, West Java, Indonesia</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span class="contact-text">hanif@example.com</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <span class="contact-text">+62 123 456 7890</span>
+                    </li>
+                </ul>
+                
+                <div class="footer-social">
+                    <a href="https://github.com/FarrelBHQ" target="_blank"><i class="fab fa-github"></i></a>
+                    <a href="https://youtube.com/FarrelBHQ" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <a href="https://instagram.com/Hanifibrrhm_" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://linktr.ee/hanifibrrhm_" target="_blank"><i class="fas fa-link"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Hanif Ibrahim. All rights reserved.</p>
+            <div class="footer-credits">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Disclosure</a>
+            </div>
+        </div>
+    </footer>
+
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        // Inisialisasi AOS
-        AOS.init({
-            duration: 800,
-            easing: 'ease-out-cubic',
-            once: true,
-            offset: 100
-        });
-        
-        // === FUNGSI JAVASCRIPT UNTUK MENU HAMBURGER ===
-        const hamburgerBtn = document.getElementById('hamburger-btn');
-        const cancelBtn = document.getElementById('cancel-btn');
-        const dropdownMenu = document.getElementById('dropdown-menu');
-        
-        // Fungsi untuk membuka menu
-        function openMenu() {
-            dropdownMenu.classList.add('active');
-            document.body.style.overflow = 'hidden';
+    // Inisialisasi AOS
+    AOS.init({
+        duration: 800,
+        easing: 'ease-out-cubic',
+        once: true,
+        offset: 100
+    });
+    
+    // === FUNGSI JAVASCRIPT UNTUK MENU HAMBURGER ===
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const cancelBtn = document.getElementById('cancel-btn');
+    const dropdownMenu = document.getElementById('dropdown-menu');
+    
+    // Fungsi untuk membuka menu
+    function openMenu() {
+        dropdownMenu.classList.add('active');
+        hamburgerBtn.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+    
+    // Fungsi untuk menutup menu
+    function closeMenu() {
+        dropdownMenu.classList.remove('active');
+        hamburgerBtn.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+    
+    // Menambahkan event listener untuk tombol hamburger
+    hamburgerBtn.addEventListener('click', openMenu);
+    
+    // Menambahkan event listener untuk tombol cancel
+    cancelBtn.addEventListener('click', closeMenu);
+    
+    // Menutup menu ketika mengklik di luar area menu
+    dropdownMenu.addEventListener('click', function(e) {
+        if (e.target === dropdownMenu) {
+            closeMenu();
         }
-        
-        // Fungsi untuk menutup menu
-        function closeMenu() {
-            dropdownMenu.classList.remove('active');
-            document.body.style.overflow = 'auto';
+    });
+    
+    // Menutup menu ketika tombol Escape ditekan
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            closeMenu();
         }
-        
-        // Menambahkan event listener untuk tombol hamburger
-        hamburgerBtn.addEventListener('click', openMenu);
-        
-        // Menambahkan event listener untuk tombol cancel
-        cancelBtn.addEventListener('click', closeMenu);
-        
-        // Menutup menu ketika mengklik di luar area menu
-        dropdownMenu.addEventListener('click', function(e) {
-            if (e.target === dropdownMenu) {
-                closeMenu();
-            }
-        });
-        
-        // Menutup menu ketika tombol Escape ditekan
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeMenu();
-            }
-        });
-        
-        // Menutup menu ketika link diklik (untuk navigasi mobile)
-        document.querySelectorAll('.hamburger-link a').forEach(link => {
-            link.addEventListener('click', closeMenu);
-        });
+    });
+    
+    // Menutup menu ketika link diklik (untuk navigasi mobile)
+    document.querySelectorAll('.hamburger-link a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+    });
 
-        // Animasi progress bar
-        document.addEventListener('DOMContentLoaded', function() {
-            const progressBars = document.querySelectorAll('.progress-fill');
-            
-            progressBars.forEach(bar => {
-                const width = bar.getAttribute('data-width');
-                bar.style.width = width;
-            });
+    // Animasi progress bar
+    document.addEventListener('DOMContentLoaded', function() {
+        const progressBars = document.querySelectorAll('.progress-fill');
+        
+        progressBars.forEach(bar => {
+            const width = bar.getAttribute('data-width');
+            bar.style.width = width;
         });
-    </script>
+    });
+</script>
 </body>
 </html>
